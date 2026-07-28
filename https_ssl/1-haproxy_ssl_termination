@@ -35,7 +35,7 @@ defaults
 
 frontend local_http_front
     bind *:80
-    mode http
+    redirect scheme https code 301 if !{ ssl_fc }
     default_backend local_http_back
 
 frontend local_https_front
@@ -47,4 +47,3 @@ backend local_http_back
     balance roundrobin
     server web-01 3.93.4.225:80 check
     server web-02 3.94.109.78:80 check
-
