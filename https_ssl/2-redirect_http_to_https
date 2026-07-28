@@ -33,16 +33,17 @@ defaults
         errorfile 503 /etc/haproxy/errors/503.http
         errorfile 504 /etc/haproxy/errors/504.http
 
-
-frontend wilson_frontend
+frontend local_http_front
     bind *:80
-    http-request redirect scheme https code 301
+    redirect scheme https code 301 if !{ ssl_fc }
+    default_backend local_http_back
 
-frontend wilson_frontend_https
-    bind *:443 ssl crt /etc/haproxy/certs/www.wilsonn.tech.pem
-    default_backend wilson_backend
+frontend local_https_front
+        bind *:443 ssl crt /etc/ssl/private/www.niteka.tech.pem
+        mode http
+        default_backend local_http_back
 
-backend wilson_backend
+backend local_http_back
     balance roundrobin
-    server 7007-web-01 34.239.0.61:80 check
-    server 7007-web-02 3.87.217.227:80 check
+    server web-01 3.93.4.225:80 check
+    server web-02 3.94.109.78:80 check
